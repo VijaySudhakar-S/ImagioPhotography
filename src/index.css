@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", serif;
+  --font-sans: "Montserrat", sans-serif;
+
+  /* Dark Theme Palette */
+  --color-brand-dark:    #0C0A0B;
+  --color-brand-surface: #161012;
+  --color-brand-card:    #1E1518;
+  --color-brand-cream:   #F5EEE8;
+  --color-brand-muted:   #7A6E6E;
+  --color-brand-gold:    #D4AF37;
+  --color-brand-maroon:  #9e0045;
+  --color-brand-rose:    #C9384C;
+  --color-brand-offwhite:#EDE5DE;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #0C0A0B;
+    color: #F5EEE8;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-serif);
+  }
+}
+
+@layer components {
+  .glass-card {
+    background: rgba(22, 16, 18, 0.8);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(212, 175, 55, 0.1);
+  }
+
+  .premium-button {
+    display: inline-block;
+    padding: 14px 36px;
+    background-color: #9e0045;
+    color: #F5EEE8;
+    font-family: var(--font-sans);
+    text-transform: uppercase;
+    letter-spacing: 0.25em;
+    font-size: 10px;
+    font-weight: 500;
+    transition: all 0.35s ease;
+    border: 1px solid transparent;
+    cursor: pointer;
+  }
+
+  .premium-button:hover {
+    background-color: transparent;
+    border-color: #9e0045;
+    color: #9e0045;
+    transform: scale(1.03);
+  }
+
+  .premium-button:active { transform: scale(0.97); }
+
+  .outline-button {
+    display: inline-block;
+    padding: 14px 36px;
+    border: 1px solid #9e0045;
+    color: #F5EEE8;
+    font-family: var(--font-sans);
+    text-transform: uppercase;
+    letter-spacing: 0.25em;
+    font-size: 10px;
+    font-weight: 500;
+    transition: all 0.35s ease;
+    cursor: pointer;
+  }
+
+  .outline-button:hover {
+    background-color: #9e0045;
+    transform: scale(1.03);
+  }
+
+  .section-container {
+    max-width: 1280px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 96px 24px;
+  }
+
+  .section-container-2 {
+    margin-left: auto;
+    margin-right: auto;
+    background: #161012;
+  }
+}
+
+/* Divider line shimmer */
+.gold-line {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #D4AF37 50%, transparent);
+}
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: #0C0A0B; }
+::-webkit-scrollbar-thumb { background: #9e0045; border-radius: 99px; }
